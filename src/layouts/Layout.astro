@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 
+import Header from '@/components/Header.astro';
+
 const {title, keywords, description, canonical} = Astro.props;
 ---
 <!doctype html>
@@ -22,7 +24,8 @@ const {title, keywords, description, canonical} = Astro.props;
 		<link rel="canonical" href={canonical} />
 		<title>{title}</title>
 	</head>
-	<body>		
+	<body>	
+		<Header/>	
 	</body>
 </html>
 

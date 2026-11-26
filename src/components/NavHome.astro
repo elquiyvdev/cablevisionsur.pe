@@ -1,0 +1,299 @@
+---
+import Enlace from "./Enlace.astro";
+
+// Importar íconos principales
+import Megaphone from "../assets/icons/megaphone.svg"
+import InternetSvg from "../assets/icons/InternetSvg.svg"
+import DuoIconsSvg from "../assets/icons/DuoIconsSvg.svg"
+import CableSvg from "../assets/icons/CableSvg.svg"
+import Billetera from "../assets/icons/billetera.svg"
+import Facturacion from "../assets/icons/facturacion.svg"
+import TipsCablevision from "../assets/icons/tips_cablevision.svg"
+import Tools from "../assets/icons/tools.svg"
+
+
+const servicios = [
+  { href: "/hogares/tv-cable/", icon: CableSvg, text: "Cable" },
+  { href: "/hogares/internet/", icon: InternetSvg, text: "Internet" },
+  { href: "/hogares/duo/", icon: DuoIconsSvg, text: "DUO" }
+];
+
+const ayudaCliente = [
+  { href: "/formas-de-pago/", icon: Billetera, text: "Formas de Pago" , blank: false},
+  { href: "/problemas-tecnicos/", icon: Tools, text: "Problemas Técnicos" , blank: false},
+  { href: "/CicloFacturacion.pdf", icon: Facturacion, text: "Ciclo Facturación" , blank: true},
+  { href: "/tips-cablevision/", icon: TipsCablevision, text: "TIPS CABLEVISIÓN" , blank: false}
+];
+
+const {isCompany} = Astro.props;
+---
+<nav class="relative font-inter font-bold text-2xl z-50">
+    <div class="max-w-7xl flex flex-wrap items-center justify-between mx-auto px-1 xl:p-0">
+      <button 
+        id="open-menu" 
+        type="button" 
+        aria-label="Abrir menú principal"
+        class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-800 rounded-lg xl:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-700">
+          <span class="sr-only">Abrir menú principal</span>
+          <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/>
+          </svg>
+      </button>
+      <div class={`translate-x-full transition-transform duration-300
+         fixed overflow-y-auto top-0 left-0 h-full w-full p-4 xl:p-0 ${isCompany? "": "bg-linear-to-b from-white to-gray-100"}
+        flex flex-col items-center justify-between
+         xl:block xl:relative xl:w-auto xl:overflow-visible xl:h-auto xl:top-auto xl:left-auto xl:bg-transparent xl:translate-x-0`}
+         id="navbar-dropdown">
+        <button 
+          id="close-menu" 
+          type="button" 
+          aria-label="Cerrar menú principal"
+          class="z-50 inline-flex items-center p-2 w-12 h-12 justify-center text-sm text-gray-600 rounded-lg xl:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-700">
+          <span class="sr-only">Cerrar menú principal</span>
+          <svg class="w-8 h-8 text-gray-800" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 9-6 6m0-6 6 6m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+          </svg>
+        </button>
+        <ul class={`${isCompany ? "text-white" : "text-gray-600"} flex flex-col items-center p-2 xl:p-0 xl:space-x-8 space-y-4 xl:space-y-0 rtl:space-x-reverse xl:flex-row xl:mt-0 `}>
+          <li>
+            <Enlace href="/">Inicio</Enlace>
+          </li>
+          <li>
+            <Enlace href="/#planes">Planes</Enlace>
+          </li>
+          <!-- Menú de Servicios -->
+          <li>
+            <!-- Móvil -->
+            <div class="xl:hidden">
+              <button 
+                type="button"
+                class="mobile-dropdown-btn flex items-center justify-between w-full rounded-sm cursor-pointer hover:bg-gray-100 p-2"
+                data-target="mobile-services">
+                <span>Servicios</span>
+                <svg class="w-2.5 h-2.5 ms-2.5" aria-hidden="true" fill="none" viewBox="0 0 10 6">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
+                </svg>
+              </button>
+              <div id="mobile-services" class="mobile-dropdown hidden px-4 py-2 space-y-4">
+                <ul class="text-xl flex flex-col gap-2 text-gray-700">
+                  {servicios.map(({href, icon: Icon, text}) => (
+                    <li>
+                      <Enlace href={href}>
+                        <Icon /> {text}
+                      </Enlace>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <!-- Desktop -->
+            <div class="hidden xl:block relative group desktop-dropdown-container" id="servicios-dropdown-container">
+              <button 
+                type="button"
+                class="flex items-center justify-between w-full rounded-sm cursor-pointer hover:bg-gray-100 xl:hover:bg-transparent xl:border-0 xl:hover:text-sky-700 xl:p-0 xl:w-auto">
+                <span>Servicios</span>
+                <svg class="w-2.5 h-2.5 ms-2.5" aria-hidden="true" fill="none" viewBox="0 0 10 6">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
+                </svg>
+              </button>
+              <div 
+                class="desktop-dropdown z-10 hidden absolute bg-white divide-y divide-gray-100 rounded-lg shadow-sm w-fit -translate-x-10 translate-y-2"
+              >
+                <div class="flex w-fit h-fit p-5 gap-6 items-center">
+                  <h3 class="text-sky-700 text-nowrap text-2xl" style="writing-mode: vertical-rl; transform: rotate(180deg);">
+                    Servicios
+                  </h3>
+                  <ul class="text-xl flex flex-col gap-4">
+                    {servicios.map(({href, icon: Icon, text}) => (
+                      <li>
+                        <Enlace href={href}>
+                          <Icon /> {text}
+                        </Enlace>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- Menú de Ayuda al Cliente -->
+          <li>
+            <!-- Móvil -->
+            <div class="xl:hidden">
+              <button 
+                type="button"
+                class="mobile-dropdown-btn flex items-center justify-between w-full rounded-sm cursor-pointer hover:bg-gray-100 p-2"
+                data-target="mobile-ayuda">
+                <span>Ayuda al cliente</span>
+                <svg class="w-2.5 h-2.5 ms-2.5" aria-hidden="true" fill="none" viewBox="0 0 10 6">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
+                </svg>
+              </button>
+              <div id="mobile-ayuda" class="mobile-dropdown hidden px-4 py-2 space-y-4">
+                <ul class="text-xl flex flex-col gap-2 text-gray-700">
+                  {ayudaCliente.map(({href, icon: Icon, text, blank}) => (
+                    <li>
+                      <Enlace href={href} blank={blank}>
+                        <Icon /> {text}
+                      </Enlace>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <!-- Desktop -->
+            
+            <div class="hidden xl:block relative group desktop-dropdown-container">
+              <button 
+                type="button"
+                class="flex items-center justify-between w-full rounded-sm cursor-pointer hover:bg-gray-100 xl:hover:bg-transparent xl:border-0 xl:hover:text-sky-700 xl:p-0 xl:w-auto">
+                <span>Ayuda al cliente</span>
+                <svg class="w-2.5 h-2.5 ms-2.5" aria-hidden="true" fill="none" viewBox="0 0 10 6">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
+                </svg>
+              </button>
+              <div class="desktop-dropdown z-10 hidden absolute bg-white divide-y divide-gray-100 rounded-lg shadow-sm w-fit -translate-x-10 translate-y-2">
+                <div class="flex w-fit h-fit p-5 gap-6 items-center">
+                  <h3 class="text-sky-700 text-nowrap text-2xl" style="writing-mode: vertical-rl; transform: rotate(180deg);">
+                    Ayuda al cliente
+                  </h3>
+                  <ul class="text-xl flex flex-col gap-4">
+                    {ayudaCliente.map(({href, icon: Icon, text, blank}) => (
+                      <li>
+                        <Enlace href={href} blank={blank}>
+                          <Icon /> {text}
+                        </Enlace>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <Enlace href="/contacto">Contacto</Enlace>
+          </li>
+          <li>
+            <Enlace href="/promociones" class="flex items-center justify-between w-full rounded-sm cursor-pointer hover:bg-gray-100 xl:hover:bg-transparent xl:border-0 xl:hover:text-sky-700 xl:p-0 xl:w-auto">
+              <div class="group flex items-center -space-x-10">
+                <Megaphone class="z-10 transition-transform duration-300 ease-in-out group-hover:scale-110"/>
+                <span class="bg-pink-700 text-white px-6 rounded-full relative overflow-hidden before:absolute before:inset-0 before:w-[100%] before:bg-gradient-to-r before:from-transparent before:via-white/40 before:to-transparent before:-translate-x-full before:animate-[shimmer_3s_infinite] before:z-10">
+                  Promos
+                </span>
+              </div>
+            </Enlace>
+            <style>
+              @keyframes shimmer {
+                0% {
+                  transform: translateX(-100%);
+                }
+
+                100% {
+                  transform: translateX(200%);
+                }
+              }
+            </style>
+          </li>
+        </ul>
+        <hr class="block xl:hidden mx-auto w-2/4 border border-b-gray-500 my-4"/>
+        <ul class="flex flex-col items-center justify-between w-auto text-sm xl:hidden text-gray-600">
+          <li><Enlace href="/sobre-nosotros">Nosotros</Enlace></li>
+          <li><Enlace href="/blog">Blog</Enlace></li>
+          <li><Enlace href="/preguntas-frecuentes">Preguntas Frecuentes</Enlace></li>
+        </ul>
+      </div>
+    </div>
+</nav>
+<script is:inline>
+document.addEventListener('DOMContentLoaded', () => {
+  const menu = document.getElementById('navbar-dropdown');
+  const openBtn = document.getElementById('open-menu');
+  const closeBtn = document.getElementById('close-menu');
+
+  function toggleMenu(show) {
+    menu.classList.toggle('translate-x-full', !show);
+    menu.classList.toggle('translate-x-0', show);
+    document.body.style.overflow = show ? 'hidden' : '';
+    document.documentElement.style.overflow = show ? 'hidden' : '';
+  }
+
+  openBtn?.addEventListener('click', () => toggleMenu(true));
+  closeBtn?.addEventListener('click', () => toggleMenu(false));
+
+  // --- MÓVIL: Manejo de dropdowns ---
+  const mobileButtons = document.querySelectorAll('.mobile-dropdown-btn');
+
+  mobileButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.target;
+      const target = document.getElementById(targetId);
+      
+      // Cerrar otros dropdowns
+      document.querySelectorAll('.mobile-dropdown').forEach(dropdown => {
+        if (dropdown.id !== targetId) {
+          dropdown.classList.add('hidden');
+        }
+      });
+      
+      target?.classList.toggle('hidden');
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.mobile-dropdown-btn')) {
+      document.querySelectorAll('.mobile-dropdown').forEach(dropdown => {
+        dropdown.classList.add('hidden');
+      });
+    }
+  });
+
+  // --- DESKTOP: Hover para dropdowns con delay ---
+  const dropdownContainers = document.querySelectorAll('.desktop-dropdown-container');
+  
+  dropdownContainers.forEach(container => {
+    const dropdown = container.querySelector('.desktop-dropdown');
+    let hideTimeout;
+    let isOverContainer = false;
+    let isOverDropdown = false;
+
+    function showMenu() {
+      clearTimeout(hideTimeout);
+      dropdown?.classList.remove('hidden');
+    }
+
+    function scheduleHide() {
+      if (!isOverContainer && !isOverDropdown) {
+        hideTimeout = setTimeout(() => {
+          dropdown?.classList.add('hidden');
+        }, 100);
+      }
+    }
+
+    container.addEventListener('mouseenter', () => {
+      isOverContainer = true;
+      showMenu();
+    });
+
+    container.addEventListener('mouseleave', () => {
+      isOverContainer = false;
+      scheduleHide();
+    });
+
+    if (dropdown) {
+      dropdown.addEventListener('mouseenter', () => {
+        isOverDropdown = true;
+        showMenu();
+      });
+
+      dropdown.addEventListener('mouseleave', () => {
+        isOverDropdown = false;
+        scheduleHide();
+      });
+    }
+  });
+});
+</script>

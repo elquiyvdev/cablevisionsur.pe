@@ -1,0 +1,141 @@
+---
+import Enlace from "./Enlace.astro";
+import Logo from "./Logo.astro";
+import NavHome from "./NavHome.astro";
+import Phone from "../assets/icons/borders/phone.svg"
+import Whatsapp from "../assets/icons/borders/whatsapp.svg"
+import Facebook from "../assets/icons/borders/facebook.svg"
+import Instagram from "../assets/icons/borders/instagram.svg"
+
+import House from "../assets/icons/house.svg"
+import Company from "../assets/icons/company.svg"
+
+
+import {Image} from 'astro:assets';
+
+const { isBussiness } = Astro.props;
+const pathname = Astro.url.pathname;
+---
+<header class="w-full z-50">
+  <ul class="hidden  text-gray-600 font-semibold text-md md:flex justify-end gap-4 px-4 py-1 bg-gray-300 ">
+    <li><Enlace href="/sobre-nosotros">Nosotros</Enlace></li>
+    <li><Enlace href="/blog">Blog</Enlace></li>
+    <li><Enlace href="/preguntas-frecuentes">Preguntas Frecuentes</Enlace></li>
+  </ul>
+
+  <div class={`${pathname.includes("/") 
+    ? "bg-gray-800" 
+    : "bg-sky-950"}
+    px-2 text-white text-sm  md:text-xl flex items-center justify-between`}>
+    <div class="hidden font-bold md:flex items-center gap-4">
+      <div class="flex items-center gap-1">
+        <Phone width={24} height={24}/>
+        054-532323
+      </div>
+      <div class="flex items-center gap-1">
+        <Whatsapp width={24} height={24}/>
+        945924559
+      </div>
+    </div>   
+
+    <div class="flex items-center md:gap-4 font-black">
+      <a 
+        href="../" 
+        class={`flex gap-2 items-center py-1 px-4 ${
+          pathname.includes("/") 
+            ? "text-sky-700 bg-white" 
+            : "text-gray-300 hover:text-sky-600"
+        }`}
+      >
+        <House width={24} height={24} />
+        Hogar
+      </a>
+
+      <a 
+        href="../empresas/" 
+        class={`flex gap-2 items-center py-1 px-4 ${
+          pathname.startsWith("/empresas") 
+            ? "text-sky-700 bg-white" 
+            : "text-gray-300 hover:text-sky-600"
+        }`}
+      >
+        <Company width={24} height={24}/>
+        Empresa
+      </a>
+    </div>
+
+    <div class="flex gap-4">
+      <Facebook width={24} height={24}/>
+      <Instagram width={24} height={24}/>
+    </div>
+  </div>
+
+  <div id="logo-nav-bar" class={`${isBussiness? "":"bg-gradient-to-b from-white to-gray-100"} w-full flex items-center justify-between py-2 md:py-0 md:px-2 transition-all duration-300`}>
+    <Enlace href="./"><Logo sizeLogo="w-14 h-12 sm:h-16 sm:w-20" sizeText="text-2xl sm:text-4xl" alignItems="items-center"/></Enlace>
+      <NavHome/>
+  </div>
+</header>
+
+<style>
+
+#logo-nav-bar.fixed-logo-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    background: linear-gradient(to bottom, #fff, #f3f4f6);
+    animation: slideDown 0.2s;
+}
+#logo-nav-bar.slide-up {
+    animation: slideUp 0.2s;
+}
+body.fixed-header-padding {
+  padding-top: 80px;
+}
+@keyframes slideDown {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(0); }
+}
+@keyframes slideUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(-100%); }
+}
+</style>
+
+<script is:inline>
+if (typeof window !== 'undefined') {
+  const logoNavBar = document.getElementById('logo-nav-bar');
+  let isFixed = false;
+
+  function handleScrollResize() {
+    const scrolled = window.scrollY > 700;
+    if (scrolled) {
+      if (!isFixed) {
+        document.body.classList.add('fixed-header-padding');
+        logoNavBar.classList.remove('slide-up');
+        logoNavBar.classList.add('fixed-logo-nav');
+        logoNavBar.classList.add('slide-down');
+        setTimeout(() => logoNavBar.classList.remove('slide-down'), 200);
+        isFixed = true;
+      }
+    } else {
+      if (isFixed) {
+        logoNavBar.classList.remove('slide-down');
+        logoNavBar.classList.add('slide-up');
+        setTimeout(() => {
+          logoNavBar.classList.remove('fixed-logo-nav');
+          logoNavBar.classList.remove('slide-up');
+          document.body.classList.remove('fixed-header-padding');
+        },200);
+        isFixed = false;
+      }
+    }
+  }
+
+  window.addEventListener('scroll', handleScrollResize);
+  window.addEventListener('resize', handleScrollResize);
+  setTimeout(handleScrollResize, 10);
+}
+</script>

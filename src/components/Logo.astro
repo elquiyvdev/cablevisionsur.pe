@@ -1,0 +1,15 @@
+---
+import {Image} from 'astro:assets';
+import logo from "../assets/images/LogoCablevision.webp";
+
+const {sizeLogo, sizeText, alignItems } = Astro.props;
+---
+<div class={`flex ${alignItems}`}>
+    <Image src={logo} alt="Logo de Cablevision" class={sizeLogo}/>
+    <div class="flex flex-col gap-1">
+      <span class={`text-sky-800 font-handel ${sizeText}`} style="-webkit-text-stroke: 0.5px white;">
+        CABLEVISIÓN
+      </span>
+      <slot/>
+    </div>
+</div>

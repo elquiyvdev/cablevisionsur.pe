@@ -1,0 +1,4 @@
+---
+const {href, blank} = Astro.props;
+---
+<a href={href} class={`flex items-center gap-2 hover:text-sky-800`} target={blank ? "_blank" : undefined}><slot/></a>
