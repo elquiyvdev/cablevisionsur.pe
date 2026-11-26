@@ -1,0 +1,69 @@
+---
+import {Image} from 'astro:assets';
+import Facebook from "../assets/icons/borders/facebook.svg"
+import Instagram from "../assets/icons/borders/instagram.svg"
+import Phone from "../assets/icons/borders/phone.svg"
+import Whatsapp from "../assets/icons/borders/whatsapp.svg"
+import Logo from './Logo.astro';
+
+import Enlace from './Enlace.astro';
+const pathname = Astro.url.pathname; 
+---
+<footer class="font-bold text-white w-full overflow-hidden">
+  <div class="flex translate-y-1/2 z-10 mx-auto relative">
+    <Logo sizeLogo="w-24 md:w-36" sizeText="text-3xl md:text-6xl">
+        <ul class="flex gap-4 pl-2">
+            <li> <Facebook class={"size-9"}/></li>
+            <li> <Instagram class={"size-9"}/></li>
+        </ul>
+    </Logo>    
+  </div>
+  <div class={`${pathname.startsWith("/hogares") ? "bg-sky-700" : "bg-sky-950"} w-full min-h-80 md:px-20 flex flex-col md:flex-row justify-between`}>
+    <div class="flex flex-col gap-10 justify-between mt-12 p-4 md:p-10">
+        <div class="flex md:flex-col gap-4">
+            <div class="flex flex-1 flex-col text-center md:text-start text-3xl">
+                Direccion
+                <span class="text-sm font-normal">
+                    Urb. Miramar Y-6 Mollendo
+                </span>
+            </div>
+            <div class="flex flex-1 flex-col text-center md:text-start text-3xl">
+                Horarios
+                <span class="text-sm font-normal">
+                    De Lunes a Sabado de 8am-6pm
+                </span>
+            </div>
+        </div>
+        <div class="flex justify-start gap-4">
+           <span class="flex gap-2">
+                <Whatsapp/>945 924 559
+            </span>
+            <span class="flex gap-2">
+                <Whatsapp/>990 016 061
+            </span>
+        </div>
+    </div>
+    <div class="flex flex-row flex-wrap text-start my-6 xl:mr-10 mt-4 px-2 md:px-0 gap-2">
+        <div class="text-xl md:text-3xl flex-1 md:basis-auto p-1 md:p-3 flex flex-col gap-4">
+            <h2 class="pl-2 md:pl-4">Ayuda</h2>
+            <ul class="text-sm font-semibold flex flex-col gap-3  px-2 md:px-4">
+                <li><Enlace href="/formas-de-pago">Formas de Pago</Enlace></li>
+                <li><Enlace href="/preguntas-frecuentes">Preguntas Frecuentes</Enlace></li>
+                <li><Enlace href="/ciclo-facturacion">Información a abonados</Enlace></li>
+                <li><Enlace href="/contacto">Contacto</Enlace></li>
+            </ul>
+        </div>
+        <div class="text-xl md:text-3xl flex-1 md:basis-auto p-1 md:p-3 flex flex-col gap-4">
+            <h2 class="pl-2 md:pl-4">Legales</h2>
+            <ul class="text-sm font-semibold flex flex-col gap-3 md:border-l-4 px-2 md:px-4">
+                <li><Enlace href="/contacto">Politica de Privacidad</Enlace></li>
+                <li><Enlace href="/contacto">Terminos y condiciones</Enlace></li>
+                <li><Enlace href="/contacto">Libro de Reclamaciones</Enlace></li>
+            </ul>
+        </div>
+    </div>
+  </div>  
+  <div class="bg-gray-900 text-white text-center text-[16px] py-2">
+    © <span class="block md:inline">Todos los derechos reservados</span>
+  </div>  
+</footer>
