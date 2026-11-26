@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@font-face {
+    font-family: 'Handel-Gothic-BT';
+    src: url("/fonts/HANDGOTN.woff2") format("woff2");
+    font-size: 200;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'ArchivoBlack-Regular';
+    src: url("/fonts/ArchivoBlack-Regular.woff2") format("woff2");
+    font-size: 400;
+    font-display: block;
+}
+
+@font-face {
+    font-family: 'RubikOne-Regular';
+    src: url("/fonts/RubikOne-Regular.woff2") format("woff2");
+    font-size: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Exo2';
+    src: url("/fonts/Exo2-VariableFont_wght.woff2") format("woff2");
+    font-weight: 100 900; /* Rango variable */
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Exo2';
+    src: url("/fonts/Exo2-Italic-VariableFont_wght.woff2") format("woff2");
+    font-weight: 100 900; /* Rango variable */
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Inter';
+    src: url("/fonts/Inter-VariableFont_opsz,wght.woff2") format("woff2");
+    font-weight: 100 900; /* Rango variable */
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Inter';
+    src: url("/fonts/Inter-Italic-VariableFont_opsz,wght.woff2") format("woff2");
+    font-weight: 100 900; /* Rango variable */
+    font-style: italic;
+    font-display: swap;
+}
+
+
+@theme {
+    --font-handel: 'Handel-Gothic-BT';
+    --font-archivo-black: 'ArchivoBlack-Regular';
+    --font-exo2: 'Exo2';
+    --font-inter: 'Inter';
+}
