@@ -1,0 +1,175 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Encabezado from '@/components/Encabezado.astro';
+import Catalago from '@/components/Catalago.astro';
+
+import {Image} from 'astro:assets';
+
+import fondoCable from '@/assets/images/cable/fondoEncabezadoCable.webp';
+
+import televisionCable from '@/assets/images/cable/televisionCable.webp';
+
+import cartoonNetwork from '@/assets/images/categories/categorias/dibujos/Cartoon_Network.webp';
+import tnt from '@/assets/images/categories/categorias/peliculas/TNT.webp';
+import warner from '@/assets/images/categories/categorias/series/Warner_TV.webp';
+import animalPlanet from '@/assets/images/categories/categorias/culturales/Animal_Planet.webp';
+import idInvestigation from '@/assets/images/categories/categorias/culturales/ID_Investigation_Discovery.webp';
+import foxlife from '@/assets/images/categories/categorias/hogar/Fox_Life.webp';
+import cnn from '@/assets/images/categories/categorias/internacionales/CNN_en_Español.webp';
+import espn from '@/assets/images/categories/categorias/deportes/ESPN.webp';
+import space from '@/assets/images/categories/categorias/peliculas/Space.webp';
+import universalChannel from '@/assets/images/categories/categorias/peliculas/Studio_Universal.webp';
+
+import telemundo from '@/assets/images/categories/categorias/novelas/Telemundo.webp';
+import discoveryKids from '@/assets/images/categories/categorias/dibujos/Discovery_Kids.webp';
+import tyc from '@/assets/images/categories/categorias/deportes/TyC_Sports.webp';
+import history from '@/assets/images/categories/categorias/culturales/History_Channel.webp';
+import cinecanal from '@/assets/images/categories/categorias/peliculas/Cinecanal.webp';
+import sony from '@/assets/images/categories/categorias/series/Sony.webp';
+import distrito_comedia from '@/assets/images/categories/categorias/comedia/Distrito_Comedia.webp';
+import bethel from '@/assets/images/categories/categorias/religiosos/Bethel_TV.webp';
+import panamericana from '@/assets/images/categories/categorias/nacionales/Panamericana.webp';
+import nickelodeon from '@/assets/images/categories/categorias/dibujos/Nickelodeon.webp';
+
+const leftLogos = [
+	cartoonNetwork,
+	tnt,
+	warner,
+	animalPlanet,
+	idInvestigation,
+	foxlife,
+	cnn,
+	espn,
+	space,
+	universalChannel,
+];
+
+const rightLogos = [
+	telemundo,
+	discoveryKids,
+	tyc,
+	history,
+	cinecanal,
+	sony,
+	distrito_comedia,
+	bethel,
+	panamericana,
+	nickelodeon,
+];
+
+
+
+import TV from '@/assets/icons/cable/TV.svg';
+import PremiumService from '@/assets/icons/cable/PremiumService.svg';
+import HDResolution from '@/assets/icons/cable/HDResolution.svg';
+
+import pareja from '@/assets/images/cable/parejaCable.webp';
+import banner from '@/assets/images/cable/bannerCable.webp';
+
+import Beneficios from '@/components/BeneficiosComponent.astro';
+---
+
+<Layout 
+	title="Cablevision | TV Cable"
+	description="Mas de 120 canales de TV Cable, con la mejor calidad y contenido exclusivo. Disfruta de películas, series, deportes y más, todo en alta definición. ¡Conéctate al entretenimiento sin límites!"
+	canonical="https://www.cablevisionsur.pe/islay/hogares/tv-cable/"
+	keyworks="TV Cable Islay, Proveedor TV Cable Islay, canales TV Cable Islay, peliculas TV Cable Islay, series TV Cable Islay, deportes TV Cable Islay, entretenimiento TV Cable Islay">
+	
+		<Encabezado fondo={fondoCable} title="¡Conéctate al entretenimiento sin límites!" subtitle="Más canales, más emoción, cuando quieras y donde quieras." />
+		<div class="container mx-auto relative flex flex-col items-center justify-center md:h-140 gap-4 py-4 font-archivo-black">
+			<div class="flex gap-4 w-full ">
+				<!-- Carrusel automático infinito hacia la izquierda -->
+				<div class="relative w-full h-40 overflow-hidden">
+					<div
+						class="absolute top-0 left-0 flex gap-4 animate-marquee"
+						style="width: max-content;"
+						aria-label="Carrusel de canales"
+					>
+						{leftLogos.concat(leftLogos).map((logo) => (
+							<div class="size-30 overflow-hidden p-4 object-fill object-center content-center shadow-xs shadow-neutral-600 rounded-2xl">
+								<Image src={logo} alt="Canal" />
+							</div>
+						))}
+					</div>
+				</div>
+
+				<style is:global>
+				@keyframes marquee {
+					0% { transform: translateX(0); }
+					100% { transform: translateX(-50%); }
+				}
+				.animate-marquee {
+					animation: marquee 30s linear infinite;
+				}
+				</style>
+			</div>
+			<div class="flex gap-4 w-full">
+				<!-- Carrusel automático infinito hacia la derecha -->
+				<div class="relative w-full h-40 overflow-hidden">
+					<div class="absolute top-0 right-0 flex gap-4 animate-marquee-right" style="width: max-content;" aria-label="Carrusel de canales">
+						{rightLogos.concat(rightLogos).map((logo) => (
+							<div class="size-30 overflow-hidden p-4 object-fill object-center content-center shadow-xs shadow-neutral-600 rounded-2xl">
+								<Image src={logo} alt="Canal" class="w-full h-full object-contain" />
+							</div>
+						))}
+					</div>
+				</div>
+				<style is:global>
+				@keyframes marquee {
+					0% { transform: translateX(0); }
+					100% { transform: translateX(-50%); }
+				}
+				@keyframes marquee-right {
+					0% { transform: translateX(0); }
+					100% { transform: translateX(50%); }
+				}
+				.animate-marquee {
+					animation: marquee 30s linear infinite;
+				}
+				.animate-marquee-right {
+					animation: marquee-right 30s linear infinite;
+				}
+				</style>
+			</div>
+			<div class="absolute inset-0">
+				<Image src={televisionCable} alt="Luces de TV Cable" class="absolute left-1/2 top-1/8 -translate-x-1/2 object-contain" />
+			</div>
+			
+		</div>
+		<Beneficios 
+			title="Beneficios del TV Cable Cablevision"
+			subtitle="Todo lo que la televisión en directo debería tener"
+			items={[
+			{
+				title: "Más de 120 Canales",
+				desc: "Disfruta de contenido exclusivo, entretenimiento familiar y paquetes deportivos especializados.",
+				titleClass: "max-w-70",
+				Icon: TV
+			},
+			{
+				title: "Alta Calidad",
+				desc: "Visualiza tus programas favoritos en alta definición, sin interrupciones ni pérdida de señal.",
+				titleClass: "max-w-50",
+				Icon: HDResolution
+			},
+			{
+				title: "Contenido Premium",
+				desc: "Accede a los mejores canales de películas, series y estrenos más populares.",
+				titleClass: "max-w-70",
+				Icon: PremiumService
+			}
+			]}
+		/>
+		<section class="container xl:rounded-2xl overflow-hidden relative flex flex-col md:flex-row items-center justify-between gap-4 font-archivo-black mx-auto md:mt-10 bg-sky-700" aria-labelledby="precio-title">
+			<div class="basis-1/2 flex flex-col justify-between gap-4 px-4 md:px-20 pt-10 md:pt-0 max-w-110 text-white">
+				<h2 id="precio-title" class="text-4xl text-center md:text-start text-balance">Disfruta Más, Paga Menos:  Tu Plan de TV Ideal</h2>
+				<p class="text-lg font-sans text-center md:text-start text-balance">Todo el entretenimiento que te gusta, a un precio módico de 40 soles mensuales.</p>
+				<button class="bg-gray-700 text-xl text-white md:px-4 py-3 rounded-3xl mt-10">Solicitar Cable</button>
+			</div>
+			<Image src={banner} alt={"Banner de TV Cable"} class="relative md:absolute md:left-1/4  bottom-0 w-140"/>
+			<div class="basis-1/2 hidden md:block">
+				<Image src={pareja} alt={"Pareja disfrutando de la TV Cable"} class=""/>
+			</div>
+		</section>
+		<Catalago/>
+</Layout>

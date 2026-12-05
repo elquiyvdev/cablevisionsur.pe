@@ -1,0 +1,27 @@
+---
+const { title, subtitle, items } = Astro.props;
+
+interface Item {
+  title: string;
+  desc: string;
+  titleClass?: string;
+  Icon?: any;
+}
+---
+
+<section class="flex flex-col items-center gap-4 py-10 px-4 font-archivo-black md:mt-10" aria-labelledby="beneficios-title">
+  <h2 id="beneficios-title" class="text-sm md:text-xl text-center text-gray-400">{title}</h2>
+  <h3 class="max-w-xl text-2xl md:text-4xl text-center text-gray-600">{subtitle}</h3>
+  <ul class="flex flex-row flex-wrap gap-3 md:gap-4 my-2">
+    {(items as Item[]).map(({ title, desc, titleClass, Icon }: Item, idx: number) => (
+      <li class="relative max-w-70 flex flex-col items-center justify-between gap-6 md:gap-2 mx-auto md:mx-0 p-2 md:p-6 overflow-hidden shadow-lg rounded-2xl" key={idx}>
+        <div class="absolute bg-gray-300 rounded-full -right-10 -top-5 size-30 -z-10"></div>
+        <div class="flex flex-col items-center gap-2">
+          <h4 class={`text-xl text-start md:text-3xl text-sky-700 ${titleClass} text-balance`}>{title}</h4>
+          <p class="text-sm md:text-xl text-gray-500 font-sans">{desc}</p>
+        </div>
+        {Icon && <Icon class="size-20 md:size-fit relative md:-right-10 mb-4" />}
+      </li>
+    ))}
+  </ul>
+</section>

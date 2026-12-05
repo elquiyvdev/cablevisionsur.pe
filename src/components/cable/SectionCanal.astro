@@ -1,0 +1,143 @@
+---
+import { Image } from 'astro:assets';
+
+interface Canal {
+  nombre: string;
+  canalsd?: number;
+  canalhd?: number;
+  src: ImageMetadata;
+}
+
+interface SectionProps {
+  titulo: string;
+  color: string;
+  portada: ImageMetadata;
+  altPortada: string;
+  canales: Canal[];
+  reverse?: boolean;
+  priority?: boolean;
+}
+
+const { titulo, color, portada, altPortada, canales, reverse, priority = false } = Astro.props as SectionProps;
+
+// Mapa de colores a clases Tailwind
+const colorClasses: { [key: string]: { bg700: string; bg100: string; text: string; border: string } } = {
+  'red': { bg700: 'bg-red-700', bg100: 'bg-red-100', text: 'text-red-700', border: 'border-red-700' },
+  'blue': { bg700: 'bg-blue-700', bg100: 'bg-blue-100', text: 'text-blue-700', border: 'border-blue-700' },
+  'green': { bg700: 'bg-green-700', bg100: 'bg-green-100', text: 'text-green-700', border: 'border-green-700' },
+  'yellow': { bg700: 'bg-yellow-700', bg100: 'bg-yellow-100', text: 'text-yellow-700', border: 'border-yellow-700' },
+  'purple': { bg700: 'bg-purple-700', bg100: 'bg-purple-100', text: 'text-purple-700', border: 'border-purple-700' },
+  'pink': { bg700: 'bg-pink-700', bg100: 'bg-pink-100', text: 'text-pink-700', border: 'border-pink-700' },
+  'orange': { bg700: 'bg-orange-700', bg100: 'bg-orange-100', text: 'text-orange-700', border: 'border-orange-700' },
+  'amber': { bg700: 'bg-amber-700', bg100: 'bg-amber-100', text: 'text-amber-700', border: 'border-amber-700' },
+};
+
+const classes = colorClasses[color] || colorClasses['blue'];
+
+---
+
+<section id={titulo} class={`flex gap-4 flex-col [content-visibility:auto] [contain-intrinsic-size:auto_480px] md:[contain-intrinsic-size:auto_620px] ${reverse ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
+  <Image
+    src={portada}
+    alt={altPortada}
+    format="webp"
+    quality={75}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : 'auto'}
+    decoding="async"
+    class="hidden md:block rounded-2xl w-60 h-90 object-cover sticky top-20"
+  />
+  <div class="w-full">
+    <h3 class={`${classes.bg700} uppercase rounded-xl p-2 text-white font-handel text-2xl`}>{titulo}</h3>
+    <ul class="canal-list flex gap-2 flex-wrap mx-auto py-3 md:gap-3 md:py-4 md:mx-0">
+      {canales.map((canal: Canal, index: number) => (
+        <li
+          class="canal-card flex flex-col justify-between items-center gap-1 mx-auto md:mx-0 rounded-xl md:shadow-md md:p-4 w-25 overflow-hidden md:w-36 text-gray-600 text-md md:hover:scale-[1.03] md:transition-transform md:duration-300"
+          style={`--card-index: ${Math.min(index, 10)};`}
+        >
+          <Image
+            src={canal.src}
+            alt={canal.nombre}
+            widths={[80, 104]}
+            sizes="(max-width: 767px) 80px, 104px"
+            format="webp"
+            quality={65}
+            loading={priority && index < 6 ? 'eager' : 'lazy'}
+            fetchpriority={priority && index < 6 ? 'high' : 'auto'}
+            decoding="async"
+            class="rounded-2xl size-20 md:size-26 object-contain"
+          />
+          <h4 class="font-semibold text-md/4 py-1">
+            {canal.nombre} 
+          </h4>
+          <div class="flex flex-row justify-center gap-2 w-full p-2 md:p-0 text-sm md:text-md">
+            {canal.canalhd && (
+              <h5 class={`${canal.canalsd ? 'flex-1' : 'w-1/2'} flex flex-col ${classes.bg100} ${classes.border} shadow-md rounded-md`}>
+                <span class={`${classes.text} font-bold`}>HD</span>
+                <span class={`${classes.text} font-bold`}>{canal.canalhd}</span>
+              </h5>
+            )}
+            {canal.canalsd && (
+              <h5 class={`${canal.canalhd ? 'flex-1' : 'w-1/2'} flex flex-col shadow-md bg-slate-100 rounded-md`}>
+                <span class="text-gray-500 font-bold">SD</span>
+                <span class="text-gray-500 font-bold">{canal.canalsd}</span>
+              </h5>
+            )}      
+          </div>     
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .canal-card {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+
+  .canal-card.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition:
+      opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--card-index) * 45ms);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .canal-card {
+      opacity: 1;
+      transform: none;
+    }
+
+    .canal-card.is-visible {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const cards = document.querySelectorAll<HTMLElement>('.canal-card:not(.is-visible)');
+
+  if (!('IntersectionObserver' in window)) {
+    cards.forEach((card) => card.classList.add('is-visible'));
+  } else {
+    const orderedCards = Array.from(cards);
+    const observer = new IntersectionObserver(
+      (entries, currentObserver) => {
+        entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => orderedCards.indexOf(a.target as HTMLElement) - orderedCards.indexOf(b.target as HTMLElement))
+          .forEach((entry) => {
+            const card = entry.target as HTMLElement;
+            card.classList.add('is-visible');
+            currentObserver.unobserve(card);
+          });
+      },
+      { rootMargin: '0px 0px -10% 0px', threshold: 0.05 },
+    );
+
+    cards.forEach((card) => observer.observe(card));
+  }
+</script>
